@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disaster Tweet Classifier</title>
+
+    <style>
+            * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background: #073B4C;
+        color: #F8FAFC;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 30px;
+    }
+
+    .container {
+        background: #FFFFFF;
+        color: #073B4C;
+        width: 100%;
+        max-width: 700px;
+        padding: 40px;
+        border-radius: 18px;
+        border: 2px solid #118AB2;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .tag {
+        color: #118AB2;
+        font-size: 13px;
+        font-weight: bold;
+        letter-spacing: 2px;
+        margin-bottom: 15px;
+    }
+
+    h1 {
+        font-size: 32px;
+        margin-bottom: 12px;
+        color: #073B4C;
+    }
+
+    .description {
+        color: #52717D;
+        line-height: 1.6;
+        margin-bottom: 30px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 10px;
+        font-weight: bold;
+        color: #073B4C;
+    }
+
+    textarea {
+        width: 100%;
+        height: 150px;
+        padding: 15px;
+        background: #F1FAFC;
+        border: 2px solid #B8DDE8;
+        border-radius: 10px;
+        color: #073B4C;
+        font-size: 15px;
+        resize: vertical;
+        outline: none;
+    }
+
+    textarea:focus {
+        border-color: #118AB2;
+    }
+
+    button {
+        margin-top: 20px;
+        width: 100%;
+        padding: 14px;
+        background: #118AB2;
+        color: #FFFFFF;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    button:hover {
+        background: #0B6F91;
+        transform: translateY(-2px);
+    }
+
+    .result {
+        margin-top: 30px;
+        padding: 22px;
+        border-radius: 10px;
+        background: #F1FAFC;
+        border: 2px solid #FFD166;
+    }
+
+    .result h2 {
+        margin-bottom: 12px;
+    }
+
+    .disaster {
+        color: #B45309;
+    }
+
+    .safe {
+        color: #047857;
+    }
+
+    .probability {
+        color: #073B4C;
+        margin-top: 10px;
+    }
+
+    .note {
+        color: #647D87;
+        font-size: 12px;
+        text-align: center;
+        margin-top: 25px;
+        line-height: 1.5;
+    }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="tag">NLP • MACHINE LEARNING PROJECT</div>
+
+        <h1>Disaster Tweet Classifier</h1>
+
+        <p class="description">
+            Analyze text and identify whether a tweet is related to a real-world disaster
+            using a machine learning classification model.
+        </p>
+
+        <form method="POST">
+            <label for="tweet">Enter your tweet</label>
+
+            <textarea
+                id="tweet"
+                name="tweet"
+                placeholder="Type or paste a tweet here..."
+                required>{{ tweet }}</textarea>
+
+            <button type="submit">Analyze Tweet</button>
+        </form>
+
+            {% if error %}
+        <div style="
+            margin-top: 15px;
+            padding: 12px;
+            background: #fff3d0;
+            color: #8a5700;
+            border-radius: 8px;
+        ">
+            {{ error }}
+        </div>
+                {% endif %}
+
+        {% if prediction %}
+        <div class="result">
+            {% if prediction == "Disaster Related" %}
+                <h2 class="disaster">⚠ Disaster Related</h2>
+            {% else %}
+                <h2 class="safe">✓ Not Disaster Related</h2>
+            {% endif %}
+
+            <p class="probability">
+                Disaster Probability:
+                <strong>{{ "%.2f"|format(probability * 100) }}%</strong>
+            </p>
+        </div>
+        {% endif %}
+
+        <p class="note">
+            This model classifies tweet text only. It does not verify real-world events
+            or replace official emergency information.
+        </p>
+
+    </div>
+
+</body>
+</html>
